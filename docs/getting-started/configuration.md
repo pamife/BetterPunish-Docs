@@ -2,6 +2,8 @@
 
 BetterPunish reads `plugins/BetterPunish/config.yml`. Run `/punishreload` or restart the server after editing it.
 
+For Simple Voice Chat, see the [voice mute configuration](../punishments/voice-mutes.md#history-and-configuration) for reason keys, MiniMessage messages and dashboard labels.
+
 !!! warning "Keep credentials private"
     Never paste real Supabase keys or private service URLs into public issue reports, screenshots, or documentation. The examples below intentionally use placeholders.
 

@@ -14,6 +14,7 @@
 | Mutes | Every regular mute record. |
 | Warns | Every warning record. |
 | Shadowmutes | Every shadowmute record. |
+| Voice Mutes | Every [voice mute](voice-mutes.md) record. |
 | Search Player | Records whose stored player name contains the entered name, case-insensitively. |
 
 Direct category syntax is also available:
@@ -54,13 +55,14 @@ Available actions:
 - **Edit Punishment** opens the editor when permitted.
 - **Player History** opens a filtered dashboard list when `betterpunish.history` is granted.
 - **Unban Player** or **Unmute Player** appears for an active ban, mute, or shadowmute.
+- **Remove Voice Mute** appears for an active voice mute and uses the same permissions and staff checks as `/vcunmute`.
 - **Back** returns to the prior list and page, or the dashboard.
 
 ## Removal confirmation
 
 Active bans require `betterpunish.unban`; active mutes and shadowmutes require `betterpunish.unmute`. The action opens a separate confirmation inventory:
 
-- **Confirm** revokes the record and returns to its details.
+- **Confirm** revokes a ban or text mute and returns to its details. For a voice mute, it closes the menu and runs the voice removal command.
 - **Cancel** returns without changing data.
 
 The record is checked again at confirmation time so an already expired or removed punishment cannot be revoked twice.

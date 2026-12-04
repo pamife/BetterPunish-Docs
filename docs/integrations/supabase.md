@@ -6,7 +6,7 @@ Supabase is optional. BetterPunish always writes its local YAML files first and 
 
 | Table | Current use |
 | --- | --- |
-| `punishments` | Insert punishments, warnings, kicks, unban/unmute events; patch proofs and edited reason/staff/duration; pull punishment history. |
+| `punishments` | Store punishments, warnings, kicks and revocations, update proofs and edited fields, and pull punishment history. |
 | `pending_warnings` | Insert offline warnings, fetch them on join, then delete delivered rows. |
 | `player_ips` | Upsert player/address associations and query linked accounts. |
 | `reports` | Insert reports and patch claim/resolve state. |
@@ -72,6 +72,8 @@ create table if not exists reports (
 );
 ```
 
+The documented `type text` column accepts voice mute records without a migration. If you added your own type constraint, allow `VOICE_MUTE` for issue records and `UNVOICE_MUTE` for revocation events. The revocation ID prepends `UN` to the punishment ID so a pull can match the original record.
+
 The configured `anon` role needs the operations used above: select, insert, update, and delete on the relevant tables and identity sequence. With Row Level Security enabled, create policies that allow exactly these operations for your deployment.
 
 !!! danger "Current authentication constraint"
@@ -85,7 +87,7 @@ The configured `anon` role needs the operations used above: select, insert, upda
 
 This iterates local punishment history and upserts core fields into `punishments`. It does not delete local data.
 
-The current migration payload does **not** export proof values, edit history, silent flags, or local revocation metadata. Test against a staging project before treating it as a complete historical migration.
+Migration also exports a revocation event for revoked voice mutes. Proof values, edit history, silent flags and other local revocation metadata remain outside the migration payload. Test against a staging project before treating it as a complete historical migration.
 
 ## Pull
 
@@ -93,10 +95,10 @@ The current migration payload does **not** export proof values, edit history, si
 /punishpull
 ```
 
-The command fetches all `punishments` rows, sorts them by creation time, rebuilds local history, applies cloud `UNBAN`/`UNMUTE` events to matching active records, recalculates the next numeric ID, saves, and reloads services.
+The command fetches punishment rows, sorts them by creation time, and applies remote revocations. It rebuilds local history and updates the next numeric ID. Local voice records retain their fields, and matching cloud voice revocations are imported. Active voice permissions are reconciled after a successful pull.
 
 !!! danger
-    Pull is replacement, not merge. It clears the in-memory local punishment history before saving the fetched history. Back up `data/punishments.yml` first.
+    Pull replaces local history for other punishment types. Back up `data/punishments.yml` first.
 
 ## Local fallback and errors
 

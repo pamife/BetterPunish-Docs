@@ -29,3 +29,9 @@ Startup creates discord.yml with delivery disabled. Direct logging uses Java HTT
 ## Optional LuckPerms permission editor
 
 The [in-game permission editor](../integrations/discord-and-luckperms.md#luckperms-permission-editor) requires LuckPerms and saves permission changes in its storage.
+
+## Optional voice moderation
+
+[Voice mutes](../punishments/voice-mutes.md) use LuckPerms and the Bukkit build of Simple Voice Chat 2.6.x with the same Paper and Java baselines.
+
+Voice relay was exercised on Paper 1.21.11 build 132 with Java 21, Simple Voice Chat 2.6.27 and LuckPerms 5.5.71. The two test clients covered proximity and group relay, listening while muted, expiry, offline application, reconnects, and restart persistence.

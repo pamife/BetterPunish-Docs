@@ -12,6 +12,10 @@ Most command permissions default to server operators. `betterpunish.report` defa
 | `betterpunish.mute` | OP | Use `/mute`. |
 | `betterpunish.tempmute` | OP | Use `/tempmute`. |
 | `betterpunish.unmute` | OP | Use `/unmute` and confirm mute or shadowmute removal in the dashboard. |
+| `betterpunish.vcmute` | OP | Use `/vcmute`. Also required with `betterpunish.edit` to change an active voice mute duration. |
+| `betterpunish.vcunmute` | OP | Use `/vcunmute` and confirm voice mute removal in the dashboard. |
+| `betterpunish.vccheck` | OP | Use `/vccheck`. Staff with this permission receive voice-mute alerts. |
+| `betterpunish.vcmute.bypass` | False | Protect the player from new voice mutes. |
 | `betterpunish.shadowmute` | OP | Use `/shadowmute`. |
 | `betterpunish.tempshadowmute` | OP | Use `/tempshadowmute`. |
 | `betterpunish.warn` | OP | Use `/warn`. |

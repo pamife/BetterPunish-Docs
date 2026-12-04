@@ -18,6 +18,8 @@ For a forum/media channel, use an existing thread and append `?thread_id=YOUR_NU
 | --- | --- |
 | Ban / Tempban | `#ED4245` |
 | Mute / Tempmute | `#FEE75C` |
+| Voice mute | `#FEE75C` |
+| Voice mute removal | `#57F287` |
 | Shadowmute / Temporary shadowmute / Warning | `#FEE75C` |
 | Kick | `#F47B67` |
 | Unban / Unmute | `#57F287` |
@@ -73,6 +75,12 @@ events:
   tempshadowmute:
     enabled: true
     color: "#FEE75C"
+  voice_mute:
+    enabled: true
+    color: "#FEE75C"
+  unvoice_mute:
+    enabled: true
+    color: "#57F287"
   warn:
     enabled: true
     color: "#FEE75C"

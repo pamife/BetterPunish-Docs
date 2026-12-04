@@ -1,6 +1,6 @@
 # Commands
 
-Arguments in angle brackets are required. Arguments in square brackets are optional. Bukkit checks the command permission declared in `plugin.yml` before the handler runs.
+Arguments in angle brackets are required. Arguments in square brackets are optional. Each command requires the permission listed below.
 
 ## Punishments
 
@@ -12,6 +12,9 @@ Arguments in angle brackets are required. Arguments in square brackets are optio
 | `/mute <player> <reason> [-s]` | Apply a configured mute when the reason is an exact configured key; otherwise apply a permanent custom mute. | `betterpunish.mute` |
 | `/tempmute <player> <duration> <reason> [-s]` | Apply a temporary custom mute. If a temporary mute is already active, the duration is appended to its remaining end time. | `betterpunish.tempmute` |
 | `/unmute <player\|id>` | Revoke an active regular mute or shadowmute. | `betterpunish.unmute` |
+| `/vcmute <player> <duration> <reason>` | Apply a temporary or permanent [voice mute](../punishments/voice-mutes.md). | `betterpunish.vcmute` |
+| `/vcunmute <player\|id> [reason]` | Remove an active voice mute. | `betterpunish.vcunmute` |
+| `/vccheck <player>` | Show voice mute status, reason, time remaining and issuing staff member. | `betterpunish.vccheck` |
 | `/shadowmute <player> <reason> [-s]` | Apply a configured or permanent custom shadowmute. | `betterpunish.shadowmute` |
 | `/tempshadowmute <player> <duration> <reason> [-s]` | Apply a temporary custom shadowmute. | `betterpunish.tempshadowmute` |
 | `/warn <player> <reason> [-s]` | Record a warning. Offline players receive it on their next join. | `betterpunish.warn` |
@@ -34,7 +37,7 @@ The final `-s` or `--silent` flag suppresses the public punishment announcement.
 
 | Command | Description | Permission |
 | --- | --- | --- |
-| `/punishgui [category] [page]` | Open the dashboard or a category directly. Categories: `active`, `recent`, `expired`, `revoked`, `bans`, `mutes`, `warns`, `shadowmutes`, `search`. In-game only. | `betterpunish.gui` |
+| `/punishgui [category] [page]` | Open the dashboard or a category directly. Categories include `active`, `recent`, `expired`, `revoked`, `bans`, `mutes`, `warns`, `shadowmutes`, `voicemutes` and `search`. In-game only. | `betterpunish.gui` |
 | `/punishments [category] [page]` | Alternate command for `/punishgui`. | `betterpunish.gui` |
 | `/pinfo <player\|id>` | Open the player profile GUI. Console falls back to the text check. | `betterpunish.checkban` |
 | `/sus` | Open the in-memory suspects dashboard. In-game only. | `betterpunish.sus` |

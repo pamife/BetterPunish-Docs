@@ -79,6 +79,7 @@ nav:
       - Offense system: punishments/offense-system.md
       - Editing and evidence: punishments/editing-and-evidence.md
       - Dashboard: punishments/dashboard.md
+      - Voice mutes: punishments/voice-mutes.md
   - Moderation:
       - Reports: moderation/reports.md
       - Freeze and staff notes: moderation/freeze-and-notes.md
