@@ -36,6 +36,6 @@ voice-chat:
     other: "Other Voice Chat Abuse"
 ```
 
-Customize the MiniMessage templates under `voice-chat.messages` and the dashboard labels under `voice-chat.gui`. Run `/punishreload` after editing configuration. Discord delivery uses `events.voice_mute`, `events.unvoice_mute` and `events.expire` in [discord.yml](../integrations/discord-webhooks.md).
+Customize the MiniMessage templates under `voice-chat.messages` and the dashboard labels under `voice-chat.gui`. Missing or blank message templates and a missing reason list use the shipped defaults. Run `/punishreload` after editing configuration. Discord delivery uses `events.voice_mute`, `events.unvoice_mute` and `events.expire` in [discord.yml](../integrations/discord-webhooks.md).
 
 Punishments are recorded in the existing local history. LuckPerms applies a session-only `voicechat.speak` deny, and BetterPunish checks the punishment when Simple Voice Chat receives microphone packets. The session override clears without changing existing permissions. For optional Supabase storage, see [the schema and event types](../integrations/supabase.md).
