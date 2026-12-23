@@ -56,7 +56,8 @@ Teleport works on visible online players. Spectate follows the target when the v
 
 | Command | Description | Permission |
 | --- | --- | --- |
-| `/report <player> <reason>` | Report an online player. In-game only. | `betterpunish.report` |
+| `/report [player]` | Open the native report form for a known online or offline player. Send a reason of up to 500 characters. Requires a Minecraft 1.21.6 or newer client. | `betterpunish.report` |
+| `/report <player> <reason>` | Submit directly from chat. | `betterpunish.report` |
 | `/reports [page]` | Open the non-resolved report queue. In-game only. | `betterpunish.reports` |
 | `/note add <player> <text>` | Add an internal staff note. | `betterpunish.note` |
 | `/note list <player>` | List staff notes. | `betterpunish.note` |
