@@ -28,7 +28,12 @@ Most command permissions default to server operators. `betterpunish.report` defa
 | Permission | Default | Purpose |
 | --- | --- | --- |
 | `betterpunish.checkban` | OP | Use `/checkban`, `/check`, and `/pinfo`. |
-| `betterpunish.history` | OP | Use `/history` and the dashboard's player-history action. |
+| `betterpunish.history` | OP | Use `/history` and see history in the player profile and dashboard. |
+| `betterpunish.playerinfo` | OP | Open the online or offline player profile. |
+| `betterpunish.playerinfo.ip` | False | Read a target's saved IP address. |
+| `betterpunish.playerinfo.ip-matches` | False | View saved IP matches and receive private matching-account alerts with `betterpunish.chatfilter.notify`. |
+| `betterpunish.playerinfo.teleport` | False | Teleport to a visible online player from the profile. |
+| `betterpunish.playerinfo.spectate` | False | Follow a visible online player from Spectator mode. |
 | `betterpunish.gui` | OP | Open `/punishgui` or `/punishments`. |
 | `betterpunish.edit` | OP | Use `/punishedit` and dashboard edit actions. |
 | `betterpunish.proof` | OP | Add, remove, and list punishment evidence. |
@@ -53,7 +58,7 @@ Most command permissions default to server operators. `betterpunish.report` defa
 | --- | --- | --- |
 | `betterpunish.chatreview` | OP | Open `/chatreview`. |
 | `betterpunish.chatfilter.bypass` | False | Bypass the configured chat filter when explicit bypass is required. |
-| `betterpunish.chatfilter.notify` | OP | Receive filter, shadow activity, report, alt, and suspicion alerts. |
+| `betterpunish.chatfilter.notify` | OP | Receive filter, shadow activity, report and suspicion alerts. Shared IP alerts also require `betterpunish.playerinfo.ip-matches`. |
 | `betterpunish.commandlogs` | OP | Query stored commands and private-message commands. |
 | `betterpunish.live` | OP | Monitor commands or private messages live. |
 

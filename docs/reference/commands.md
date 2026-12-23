@@ -20,7 +20,7 @@ Arguments in angle brackets are required. Arguments in square brackets are optio
 | `/warn <player> <reason> [-s]` | Record a warning. Offline players receive it on their next join. | `betterpunish.warn` |
 | `/kick <player> <reason> [-s]` | Kick and record an online player. | `betterpunish.kick` |
 | `/offend <player> <reason> [-s]` | Apply the next configured offense level. Disabled in `LEGACY` mode. | `betterpunish.offend` |
-| `/history <player> [page]` | Show paginated punishment history. | `betterpunish.history` |
+| `/history <player\|uuid> [page]` | Show paginated punishment history. | `betterpunish.history` |
 | `/checkban <player\|id>` | Show a record or a player's active ban, mute, shadowmute, freeze state, and staff notes. | `betterpunish.checkban` |
 | `/check <player\|id>` | Same handler as `/checkban`. | `betterpunish.checkban` |
 | `/proof add <id> <url>` | Attach an evidence reference to a punishment. | `betterpunish.proof` |
@@ -42,6 +42,15 @@ The final `-s` or `--silent` flag suppresses the public punishment announcement.
 | `/pinfo <player\|id>` | Open the player profile GUI. Console falls back to the text check. | `betterpunish.checkban` |
 | `/sus` | Open the in-memory suspects dashboard. In-game only. | `betterpunish.sus` |
 | `/suspects` | Alternate command for `/sus`. | `betterpunish.sus` |
+
+### Player info
+
+`/playerinfo <player|uuid>` opens the online or offline player profile. TAB suggests known names. Profiles include the primary LuckPerms rank, playtime, join dates and active punishment status. The history preview and full history link require `betterpunish.history`.
+
+Shared IP matches have hover details and open that account's profile when clicked. Red means banned, green means online and yellow means offline. This data requires its own [permissions](permissions.md#records-dashboard-and-evidence). Manual IP queries record the staff member and lookup scope in the server log.
+
+Teleport works on visible online players. Spectate follows the target when the viewer is already in Spectator mode. Both actions use the configured rank protection.
+
 
 ## Reports and staff tools
 
